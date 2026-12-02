@@ -203,6 +203,36 @@ footer a:hover{color:var(--gold-2)}
   .trust-item:last-child{border-bottom:0}
   .lic{flex-direction:column}
 }
+
+/* Cookie consent */
+.cc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:960px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;box-shadow:0 18px 50px rgba(12,12,14,.28);padding:22px 24px;display:none;font-size:.92rem;line-height:1.55}
+.cc-banner.show{display:block}
+.cc-banner h2{font-family:'Manrope',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:8px;color:var(--navy)}
+.cc-banner p{color:var(--muted);margin-bottom:14px}
+.cc-banner a{color:var(--gold);text-decoration:underline}
+.cc-opts{display:none;margin:0 0 16px;border-top:1px solid var(--line)}
+.cc-opts.show{display:block}
+.cc-opt{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.cc-opt b{display:block;color:var(--navy);font-size:.92rem}
+.cc-opt span{color:var(--muted);font-size:.84rem}
+.cc-opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
+.cc-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cc-actions button{flex:1 1 150px;padding:12px 18px;border-radius:10px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:2px solid var(--navy);background:#fff;color:var(--navy);transition:.2s}
+.cc-actions button:hover{background:var(--navy);color:#fff}
+.cc-actions button:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.cc-manage{position:fixed;left:16px;bottom:20px;z-index:70;display:none;min-height:44px;white-space:nowrap}
+.cc-manage.show{display:inline-flex}
+.cc-manage:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.map-consent{display:none;min-height:420px;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--bg);color:var(--muted);flex-direction:column;gap:14px}
+.map-consent button{padding:12px 22px;border-radius:10px;border:0;background:linear-gradient(135deg,#e8402e,var(--gold));color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.map.no-consent iframe{display:none}
+.map.no-consent .map-consent{display:flex}
+@media (max-width:760px){
+  .cc-manage{left:14px;bottom:92px;min-height:46px;padding:12px 18px;font-size:.9rem;box-shadow:0 8px 22px rgba(12,12,14,.28)}
+  .cc-banner{left:10px;right:10px;bottom:10px;padding:18px;max-height:calc(100dvh - 20px);overflow-y:auto}
+  .cc-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .cc-actions button{width:100%;min-height:46px}
+}
 </style>
 </head>
 <body>
@@ -420,9 +450,9 @@ footer a:hover{color:var(--gold-2)}
           <a href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.800 2h8.400A5.800 5.800 0 0 1 22 7.800v8.400a5.800 5.800 0 0 1-5.800 5.800H7.800A5.800 5.800 0 0 1 2 16.200V7.800A5.800 5.800 0 0 1 7.800 2zm-.2 2A3.600 3.600 0 0 0 4 7.600v8.800A3.600 3.600 0 0 0 7.600 20h8.800a3.600 3.600 0 0 0 3.600-3.600V7.600A3.600 3.600 0 0 0 16.400 4H7.600zm9.600 1.500a1.300 1.300 0 1 1 0 2.600 1.300 1.300 0 0 1 0-2.600zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
         </div>
       </div>
-      <div class="map reveal">
-        <iframe title="Карта – ТНС сървизис" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=%D1%83%D0%BB.%20%D0%A2%D1%80%D0%B8%20%D1%83%D1%88%D0%B8%2021%2C%20%D0%A1%D0%BE%D1%84%D0%B8%D1%8F%2C%20%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F&output=embed"></iframe>
+      <div class="map reveal no-consent" id="mapBox">
+        <div class="map-consent"><p>Картата се зарежда от Google Maps, който може да използва бисквитки. Разрешете външното съдържание, за да я видите.</p><button type="button" onclick="ccOpen()">Настройки на бисквитките</button></div>
+        <iframe title="Карта – ТНС сървизис" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=%D1%83%D0%BB.%20%D0%A2%D1%80%D0%B8%20%D1%83%D1%88%D0%B8%2021%2C%20%D0%A1%D0%BE%D1%84%D0%B8%D1%8F%2C%20%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F&output=embed"></iframe>
       </div>
     </div>
   </div>
@@ -446,6 +476,7 @@ footer a:hover{color:var(--gold-2)}
           <li><a href="#uslugi">Услуги</a></li>
           <li><a href="#licenzi">Лицензи</a></li>
           <li><a href="#kontakti">Контакти</a></li>
+          <li><button type="button" class="" id="ccManage" aria-label="Настройки на бисквитките" onclick="ccOpen()">GDPR</button></li>
         </ul>
       </div>
       <div>
@@ -527,6 +558,59 @@ if('IntersectionObserver' in window){
   },{threshold:.12});
   els.forEach(function(el){io.observe(el)});
 }else{els.forEach(function(el){el.classList.add('in')})}
+</script>
+
+<!-- Cookie consent (GDPR / ePrivacy / ЗЕС чл. 4ф) -->
+<div class="cc-banner" id="ccBanner" role="dialog" aria-modal="false" aria-labelledby="ccTitle" aria-describedby="ccDesc">
+  <h2 id="ccTitle">Използваме бисквитки</h2>
+  <p id="ccDesc">Този сайт използва необходими бисквитки/локално съхранение за работата си. С Вашето съгласие зареждаме и външно съдържание (карта от Google Maps), което може да записва бисквитки на Вашето устройство и да обработва IP адреса Ви. Можете да приемете, откажете или да изберете. Съгласието може да се оттегли по всяко време през бутона „Бисквитки“. Правно основание: Регламент (ЕС) 2016/679 (GDPR), Директива 2002/58/ЕО и Закон за електронните съобщения. Администратор: „ТНС сървизис“ ЕООД, ЕИК 206974703, <a href="mailto:t.natov@abv.bg">t.natov@abv.bg</a>.</p>
+  <div class="cc-opts" id="ccOpts">
+    <div class="cc-opt"><div><b>Необходими</b><span>Осигуряват основната работа на сайта и запомнят избора Ви. Не могат да бъдат изключени.</span></div><input type="checkbox" checked disabled aria-label="Необходими бисквитки"></div>
+    <div class="cc-opt"><div><b>Външно съдържание (Google Maps)</b><span>Зареждане на интерактивна карта; Google може да поставя бисквитки.</span></div><input type="checkbox" id="ccMaps" aria-label="Външно съдържание Google Maps"></div>
+  </div>
+  <div class="cc-actions">
+    <button type="button" id="ccReject">Отказвам всички</button>
+    <button type="button" id="ccCustom">Настройки</button>
+    <button type="button" id="ccSave" style="display:none">Запази избора</button>
+    <button type="button" id="ccAccept">Приемам всички</button>
+  </div>
+</div>
+<button type="button" class="cc-manage btn btn-gold btn-sm" id="ccManage" aria-label="Настройки на бисквитките" onclick="ccOpen()">Бисквитки</button>
+
+<script>
+(function(){
+  var KEY='tns_cookie_consent_v1', MAX=180*24*3600*1000;
+  var banner=document.getElementById('ccBanner'), opts=document.getElementById('ccOpts'),
+      manage=document.getElementById('ccManage'), maps=document.getElementById('ccMaps'),
+      box=document.getElementById('mapBox'), frame=box?box.querySelector('iframe'):null;
+  function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&Date.now()-v.t<MAX)return v}catch(e){}return null}
+  function write(m){var v={t:Date.now(),maps:!!m};try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}return v}
+  function applyMaps(on){
+    if(!frame)return;
+    if(on){ if(!frame.getAttribute('src'))frame.setAttribute('src',frame.getAttribute('data-src')); box.classList.remove('no-consent'); }
+    else { frame.removeAttribute('src'); box.classList.add('no-consent'); }
+  }
+  function close(){banner.classList.remove('show');manage.classList.add('show')}
+  function save(m){write(m);applyMaps(m);close()}
+  window.ccOpen=function(){
+    var v=read(); maps.checked=!!(v&&v.maps);
+    opts.classList.add('show');
+    document.getElementById('ccCustom').style.display='none';
+    document.getElementById('ccSave').style.display='';
+    banner.classList.add('show');manage.classList.remove('show');
+    document.getElementById('ccAccept').focus();
+  };
+  document.getElementById('ccAccept').onclick=function(){save(true)};
+  document.getElementById('ccReject').onclick=function(){save(false)};
+  document.getElementById('ccSave').onclick=function(){save(maps.checked)};
+  document.getElementById('ccCustom').onclick=function(){
+    opts.classList.add('show');this.style.display='none';
+    document.getElementById('ccSave').style.display='';maps.focus();
+  };
+  var v=read();
+  if(v){applyMaps(v.maps);manage.classList.add('show')}
+  else{applyMaps(false);banner.classList.add('show')}
+})();
 </script>
 </body>
 </html>
